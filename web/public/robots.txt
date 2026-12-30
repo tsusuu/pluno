@@ -1,0 +1,25 @@
+# 구글, 네이버, 링크 미리보기만 받는다
+User-agent: Googlebot
+User-agent: Google-InspectionTool
+User-agent: Mediapartners-Google
+User-agent: AdsBot-Google
+User-agent: Yeti
+User-agent: Discordbot
+User-agent: facebookexternalhit
+User-agent: kakaotalk-scrap
+User-agent: Twitterbot
+User-agent: Slackbot
+User-agent: TelegramBot
+User-agent: WhatsApp
+Disallow: /api/
+Disallow: /app/
+Disallow: /login
+Disallow: /join
+Disallow: /streamer
+Disallow: /download
+
+User-agent: *
+Allow: /ads.txt
+Disallow: /
+
+Sitemap: https://pluno.party/sitemap.xml

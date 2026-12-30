@@ -3,22 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex">
+<meta name="naver-site-verification" content="31e39ceb0002c59fd2e87ca644d52a86164ffe56">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#1b292d">
-<title>Pluno</title>
+<meta name="theme-color" content="#0d131e">
+<title>배틀그라운드 전적 검색 - Pluno</title>
+<meta name="description" content="배틀그라운드 닉네임만 넣으면 경쟁전 티어와 점수, 평균 피해량, 최근 매치를 로그인 없이 보는 배그 전적 검색. 상위권 플레이와 무기 티어, 가이드도 있어요.">
+<link rel="canonical" href="https://pluno.party/">
+<meta property="og:site_name" content="Pluno">
+<meta property="og:title" content="배틀그라운드 전적 검색 - Pluno">
+<meta property="og:url" content="https://pluno.party/">
+<meta property="og:image" content="https://pluno.party/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.svg">
 <link rel="stylesheet" href="fonts/pretendard.css">
+<link rel="stylesheet" href="fonts/ui.css">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="web.css">
 </head>
 <body>
-<main class="hub web-player">
+<main class="hub web-page web-player">
 <div class="feedbox">
-<header class="topbar"><h1 id="name"></h1><a class="btn main" id="app">앱으로 열기</a><a class="btn" href="https://github.com/tsusuu/pluno/releases/latest">PC 앱 받기</a></header>
-<p class="dim" id="season"></p>
-<div class="rows"><div class="sheet" id="list"></div><p class="none" id="told" role="status">불러오는 중</p><button class="more" id="more" hidden>더 보기</button></div>
+<header class="webtop"><a class="logo" href="/player" aria-label="Pluno 첫 화면"><img src="logo.svg" alt="" width="30" height="30"><b>Pluno</b></a><nav class="webtabs" aria-label="화면"><a href="/weapons">무기 티어</a><a href="/guns">총기 정보</a><a href="/guide">가이드</a></nav><a class="btn" href="/?login">로그인</a></header>
+<div class="lead"><img src="logo.svg" alt="" width="84" height="84"><h1>Pluno</h1></div>
+<form class="seek" id="seek" role="search"><input type="search" name="name" placeholder="배틀그라운드 닉네임" aria-label="배틀그라운드 닉네임" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30" required><button aria-label="검색">→</button><p id="wrong" role="alert"></p></form>
+<nav class="getapp" id="getapp" aria-label="앱 다운로드"><a href="/download" aria-label="Windows 앱 다운로드" title="Windows 앱 다운로드"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 1h10.4v10.4H1zM12.6 1H23v10.4H12.6zM1 12.6h10.4V23H1zM12.6 12.6H23V23H12.6z"/></svg>Windows</a><a href="/download/mac" aria-label="Mac 앱 다운로드" title="Mac 앱 다운로드"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Mac</a></nav>
+<section class="intro" id="plays"><div class="tierhead"><h2>상위권 플레이</h2><a href="/plays">모두 보기</a></div><div class="plts"><a class="plt" href="/plays"><span>대도시에서 떠나기 전 사망</span><b>22%</b><small>그 외 <em>42%</em></small></a><a class="plt" href="/plays"><span>양각에 당해 쓰러짐</span><b>60%</b><small>그 외 <em>72%</em></small></a><a class="plt" href="/plays"><span>한 매치에 쓴 연막탄</span><b>1.7개</b><small>그 외 <em>0.9개</em></small></a><a class="plt" href="/plays"><span>한 매치에 쓴 수류탄</span><b>2.1개</b><small>그 외 <em>1.0개</em></small></a></div></section>
+<section class="intro"><div class="tierhead"><h2>가이드</h2><a href="/guide">모두 보기</a></div><div class="gcards"><a class="gcard" href="/guide/zone"><img src="art/zone.webp" alt="" width="728" height="256"><b>자기장은 언제 줄어들까</b></a><a class="gcard" href="/guide/first"><img src="art/first.webp" alt="" width="728" height="256"><b>한 매치의 흐름</b></a><a class="gcard" href="/guide/far"><img src="art/far.webp" alt="" width="728" height="256"><b>거리별 교전 승률</b></a></div></section>
+<section id="found" hidden>
+<div id="me"><div class="whom"><div><h2 id="name"></h2><small id="season" role="status">시즌 기록 불러오는 중</small></div></div>
+<div class="webtiles" id="tiles" hidden></div><a class="btn" id="app">앱으로 열기</a></div>
+<div><h2 class="wide">최근 매치</h2><div class="sheet" id="list"></div><p class="none" id="told" role="status">불러오는 중</p><button class="more" id="more" hidden>더 보기</button></div>
+</section>
+<footer class="webfoot"><a class="slim" href="/weapons">무기 티어</a><a class="slim" href="/guns">총기 정보</a><a class="slim" href="/guide">가이드</a><a href="/about">Pluno 소개</a><a href="/download">Windows 앱</a><a href="/download/mac">Mac 앱</a><a href="/privacy">개인정보 처리방침</a><a href="/terms">이용 안내</a><a href="/contact">문의하기</a><small class="own">© 2026 Devsworker</small><small>PUBG, PLAYERUNKNOWN'S BATTLEGROUNDS and all related logos are trademarks of PUBG Corporation or its affiliates.</small></footer>
 </div>
 </main>
+<dialog class="ask" id="ask" aria-labelledby="asked"><h2 id="asked">디스코드로 로그인하면 리플레이를 무료로 볼 수 있어요</h2><div><button class="btn" id="no">닫기</button><a class="btn" id="yes" href="/join">로그인</a></div></dialog>
 <script type="module" src="player.js"></script>
 </body>
 </html>
