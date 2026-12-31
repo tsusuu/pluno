@@ -77,6 +77,9 @@ jobs:
           Start-Process (Get-Item dist/*.exe) -ArgumentList '/S' -Wait
           $exe = (Get-ChildItem "$env:LOCALAPPDATA/Programs" -Recurse -Filter bokgi.exe | Select-Object -First 1).FullName
           $env:CI = ''
+          # 1.3.19부터 X를 처음 누르면 끌지 묻는다. 앱 종료를 고른 PC처럼 적어 두어야 창을 닫을 때 앱이 꺼진다
+          New-Item -ItemType Directory -Force "$env:APPDATA/Bokgi" | Out-Null
+          Set-Content "$env:APPDATA/Bokgi/game.json" '{"asked":true}'
           Start-Process $exe
           $end = (Get-Date).AddMinutes(4)
           while (-not (Get-ChildItem "$env:LOCALAPPDATA/*-updater/pending/*.exe" -ErrorAction Ignore | Where-Object Name -notlike 'temp-*')) { if ((Get-Date) -gt $end) { throw 'not downloaded' }; Start-Sleep 2 }

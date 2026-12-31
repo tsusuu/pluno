@@ -20,6 +20,7 @@ Disallow: /download
 
 User-agent: *
 Allow: /ads.txt
+Allow: /app-ads.txt
 Disallow: /
 
 Sitemap: https://pluno.party/sitemap.xml
